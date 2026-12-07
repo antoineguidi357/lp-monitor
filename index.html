@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LP Monitor V7.3 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V7.4 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 body{background:#0b1424;color:#edf4ff;font:15px system-ui;margin:0;padding:22px}main{max-width:1280px;margin:auto}h1{margin:0}h2{margin:0 0 8px}h3{margin:16px 0 6px;font-size:15px;color:#c9d8ee}.sub,.muted{color:#9fb3d0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:16px 0}.card,section{background:#18253b;border:1px solid #354762;border-radius:13px;padding:17px}
@@ -21,8 +21,42 @@ svg.big{height:280px}td .l2{display:block}
 @keyframes fu{from{background:rgba(103,233,173,.28)}to{background:transparent}}@keyframes fd{from{background:rgba(255,143,143,.28)}to{background:transparent}}
 td.fu{animation:fu 1.6s ease-out}td.fd{animation:fd 1.6s ease-out}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#67e9ad;margin-right:6px;animation:pl 2s infinite}@keyframes pl{50%{opacity:.25}}
 .notice{border-left:3px solid #ffbc70;padding-left:12px}#toasts{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:9;max-width:min(360px,calc(100vw - 28px))}.toast{background:#18253b;border:1px solid #40d5b0;border-radius:10px;padding:10px 13px;box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:14px}.toast b{display:block;margin-bottom:3px}#nLog li{font-size:13px;color:#c9d8ee;margin:3px 0}#nLog li span{color:#9fb3d0}#warn li{color:#ffc087}
+#mbar,#mnav{display:none}
+@media(max-width:700px){
+body{padding:0 10px calc(74px + env(safe-area-inset-bottom));font-size:14px}
+main>h1,main>.sub{display:none}
+#mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:8;background:#0b1424;padding:10px 2px 8px;border-bottom:1px solid #22324c;margin:0 -2px 6px}
+#mbar .t{flex:1;min-width:0}#mbar b{display:block;font-size:16px}#mbar small{display:block;color:#9fb3d0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mbar button{margin:0;padding:9px 13px;font-size:17px;line-height:1}
+#mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:#111d31;border-top:1px solid #354762;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#mnav button{flex:1;background:none;color:#9fb3d0;margin:0;padding:6px 2px;font-size:11px;font-weight:600;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#mnav button i{font-style:normal;font-size:19px;line-height:1.1}#mnav button.on{color:#40d5b0;background:#18253b}
+body.tabs [data-tab]:not(.show){display:none!important}
+.grid{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.card{padding:11px;font-size:12.5px;border-radius:11px}
+.card strong{font-size:17px;margin-top:6px}.card strong.multi{font-size:13px}.card small{font-size:11.5px}.card.main{grid-column:1/-1}.card.main strong{font-size:28px}
+section{padding:13px;margin:8px 0;border-radius:12px}h2{font-size:17px}h3{font-size:14px}
+p.muted{font-size:12.5px}label{display:block;margin:8px 0}label input:not([type=checkbox]),label select{width:100%;box-sizing:border-box;margin-top:4px;font-size:16px}
+label input#nSeuil{width:80px;display:inline-block}label input[type=checkbox]{transform:scale(1.25);margin-right:8px}
+button{padding:11px 15px}
+.alloc{gap:12px}.donut{max-width:210px}
+.wtot{gap:10px 18px}.wtot b{font-size:17px}.addr{overflow-wrap:anywhere;font-size:11.5px}
+.scroll{overflow:visible}
+table.cards thead{display:none}table.cards,table.cards tbody{display:block}
+table.cards tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:#13203a;border:1px solid #2c3d58;border-radius:11px;margin:8px 0;padding:10px 12px}
+table.cards.c3 tr{grid-template-columns:repeat(3,1fr)}
+table.cards td{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;padding:0;white-space:normal;overflow-wrap:anywhere;text-align:left!important;min-width:0}
+table.cards td::before{content:attr(data-label);color:#7f93b3;font-size:11px;font-weight:600}
+table.cards td:first-child,table.cards td.full{grid-column:1/-1;font-weight:700;font-size:15px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid #2c3d58}
+table.cards td:first-child::before,table.cards td.full::before,table.cards td.nol::before{content:none}
+table.cards td.nol{grid-column:1/-1;align-items:flex-end}table.cards td.nol:empty{display:none}
+table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:100%;max-width:160px}
+.chartwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}.chartwrap svg.hist{min-width:660px}
+.chartwrap::after{content:'← faire glisser →';display:block;text-align:center;color:#5d7394;font-size:11px;margin-top:3px}
+#toasts{left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:none}
+}
 </style></head><body><main>
-<h1>🏛️ LP Monitor V7.3 · Patrimoine</h1>
+<div id="mbar"><div class="t"><b>🏛️ LP Monitor</b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
+<h1>🏛️ LP Monitor V7.4 · Patrimoine</h1>
 <p class="sub">Bilan crypto par portefeuille · BNB Chain + Base + Bitcoin (Bitstack) · tokens + positions LP V3 · lecture seule</p>
 
 <div class="grid">
@@ -103,7 +137,8 @@ td.fu{animation:fu 1.6s ease-out}td.fd{animation:fd 1.6s ease-out}.live{display:
 <p><b>Non couverts en V6 :</b> récompenses CAKE de farm, prêts/emprunts (Aave…), positions V2, Aerodrome, autres réseaux, actifs hors chaîne. Le patrimoine net est donc ici égal aux actifs détectés (aucune dette n'est déduite).</p>
 <p><b>Prix :</b> DexScreener, paire la plus liquide de chaque token. <b>Fees</b> = tokensOwed + liquidité × (feeGrowthInside − feeGrowthInsideLast) / 2^128.</p>
 </details></section>
-</main><div id="toasts" aria-live="polite"></div>
+</main>
+<nav id="mnav" aria-label="Navigation"><button type="button" data-go="res"><i>🏠</i>Résumé</button><button type="button" data-go="pat"><i>🥧</i>Patrimoine</button><button type="button" data-go="pos"><i>💧</i>Positions</button><button type="button" data-go="fee"><i>📅</i>Fees</button><button type="button" data-go="reg"><i>🔔</i>Réglages</button></nav><div id="toasts" aria-live="polite"></div>
 <script>(()=>{'use strict';
 /* ====================== CONFIGURATION ====================== */
 const WALLETS=[
@@ -588,4 +623,38 @@ Q('export').addEventListener('click',()=>{if(!lastB)return;const nm=a=>(WALLETS.
  a.href=u;a.download='Bilan_crypto_'+d.slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 Q('reset').addEventListener('click',()=>{if(confirm("Supprimer l'historique du patrimoine ?")){rows=[];try{localStorage.removeItem(KEY)}catch{}chart()}});
 chart();renderFees();refresh(true);schedule();
-})();</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
+})();</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script><script>(()=>{'use strict';
+const $=s=>document.querySelector(s),main=$('main');
+/* 1) répartition des blocs dans les onglets */
+const secs=[...main.querySelectorAll(':scope>section')],T=(n,t)=>n&&n.setAttribute('data-tab',t);
+const byH=txt=>secs.find(x=>(x.querySelector('h2')?.textContent||'').includes(txt));
+T(main.querySelector(':scope>.grid'),'res');T(byH('Évolution du patrimoine'),'res');
+T(byH('Allocation du patrimoine'),'pat');T(byH('Bitstack'),'pat');
+T($('#wallets'),'pos');T(byH('Gains / pertes'),'pos');
+T(byH('Fees générés par jour'),'fee');
+T(byH('Notifications'),'reg');T(byH('Connexion'),'reg');T(secs.find(x=>x.querySelector('details')),'reg');
+/* 2) graphes défilants */
+main.querySelectorAll('svg.hist').forEach(g=>{const w=document.createElement('div');w.className='chartwrap';g.before(w);w.append(g)});
+const toEnd=()=>main.querySelectorAll('.chartwrap').forEach(w=>{w.scrollLeft=w.scrollWidth});
+/* 3) onglets */
+const mq=matchMedia('(max-width:700px)');let cur='res';try{cur=localStorage.getItem('lp-tab')||'res'}catch{}
+function show(t){cur=t;try{localStorage.setItem('lp-tab',t)}catch{}
+ main.querySelectorAll('[data-tab]').forEach(n=>n.classList.toggle('show',n.dataset.tab===t));
+ document.querySelectorAll('#mnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));
+ scrollTo(0,0);requestAnimationFrame(toEnd);}
+function mode(){document.body.classList.toggle('tabs',mq.matches);if(mq.matches)show(cur)}
+document.querySelectorAll('#mnav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+mq.addEventListener?mq.addEventListener('change',mode):mq.addListener(mode);mode();
+/* 4) tableaux en cartes */
+let pend=false;
+function label(){pend=false;main.querySelectorAll('table').forEach(t=>{const ths=[...(t.tHead?.rows[0]?.cells||[])].map(c=>c.textContent.trim());
+ if(!t.classList.contains('cards')){t.classList.add('cards');if(t.querySelector('#assetTable'))t.classList.add('c3')}
+ for(const b of t.tBodies)for(const r of b.rows){let i=0;for(const c of r.cells){const sp=c.colSpan||1;
+  if(sp>1&&sp>=ths.length-1)c.classList.add('full');else{const l=ths[i]||'';if(c.dataset.label!==l)c.dataset.label=l;c.classList.toggle('nol',!l)}i+=sp}}})}
+new MutationObserver(()=>{if(!pend){pend=true;requestAnimationFrame(label)}}).observe(main,{childList:true,subtree:true});label();
+/* 5) barre du haut : statut + actualiser */
+const msg=$('#msg'),ms=$('#mStat'),sync=()=>{ms.textContent=msg.textContent};
+if(msg){new MutationObserver(sync).observe(msg,{childList:true,characterData:true,subtree:true});sync()}
+$('#mRef').addEventListener('click',()=>$('#refresh')?.click());
+})();</script>
+</body></html>
