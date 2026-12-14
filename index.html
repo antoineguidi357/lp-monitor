@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V8.0 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V8.1 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 body{background:#0b1424;color:#edf4ff;font:15px system-ui;margin:0;padding:22px}main{max-width:1280px;margin:auto}h1{margin:0}h2{margin:0 0 8px}h3{margin:16px 0 6px;font-size:15px;color:#c9d8ee}.sub,.muted{color:#9fb3d0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:16px 0}.card,section{background:#18253b;border:1px solid #354762;border-radius:13px;padding:17px}
@@ -59,7 +59,7 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 }
 </style></head><body><main>
 <div id="mbar"><div class="t"><b>🏛️ LP Monitor</b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
-<h1>🏛️ LP Monitor V8.0 · Patrimoine</h1>
+<h1>🏛️ LP Monitor V8.1 · Patrimoine</h1>
 <p class="sub">Bilan crypto par portefeuille · BNB Chain + Base + Robinhood Chain + Bitcoin (Bitstack) · tokens + positions LP V3 · lecture seule</p>
 
 <div class="grid">
@@ -143,7 +143,7 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 <p><b>Tokens :</b> BNB et ETH natifs + une liste blanche de tokens connus par réseau (stablecoins, ETH, BTC, CAKE, AERO…) + tous les tokens présents dans tes positions LP. Les tokens reçus par airdrop non sollicité sont volontairement ignorés : ce sont presque toujours des scams. Pour suivre un token supplémentaire, ajoute son adresse dans <code>EXTRA_TOKENS</code> en haut du script.</p>
 <p><b>Positions LP :</b> PancakeSwap V3 et Uniswap V3 sur BNB Chain et Base, y compris les positions PancakeSwap en farm. Les NFT listés dans <code>EXCLUDED_NFT</code> (ex. #6499314) et ceux que tu masques avec le bouton « Masquer » sont exclus. Une position dont un token n'a pas de prix de marché n'est pas comptée dans le patrimoine.</p>
 <p><b>Bitcoin · Bitstack :</b> Bitstack est une app conservatrice sans solde consultable publiquement : la quantité est saisie à la main. Prix BTC : mempool.space, CoinGecko en secours.</p>
-<p><b>Robinhood Chain (ID 4663) :</b> ETH natif, WETH, USDG + tokens des LP, positions Uniswap V3. Les stock tokens sont valorisés au prix de leur pool DexScreener. Tant que tu n'as rien sur ce réseau, une panne de son RPC ne bloque pas l'enregistrement du patrimoine.</p><p><b>Action TotalEnergies (TTE, Euronext Paris) :</b> cours en euros via Yahoo Finance, rafraîchi toutes les 60 s ; si l'accès direct est bloqué par le navigateur, un relais public (corsproxy.io / allorigins) est utilisé. Variation calculée par rapport à la clôture de la veille. Indicatif, non compté dans le patrimoine.</p><p><b>Non couverts :</b> récompenses CAKE de farm, prêts/emprunts (Aave…), positions V2 et V4, Aerodrome, autres réseaux, actifs hors chaîne. Le patrimoine net est donc ici égal aux actifs détectés (aucune dette n'est déduite).</p>
+<p><b>Robinhood Chain (ID 4663) :</b> ETH natif, WETH, USDG + tokens des LP, positions Uniswap V3. Les stock tokens sont valorisés au prix de leur pool DexScreener. Tant que tu n'as rien sur ce réseau, une panne de son RPC ne bloque pas l'enregistrement du patrimoine.</p><p><b>Action TotalEnergies (TTE, Euronext Paris) :</b> cours en euros lu sur la page Boursorama (temps réel Euronext), Yahoo Finance en secours, rafraîchi toutes les 60 s. Ces sites n'autorisent pas l'appel direct depuis une appli web : la lecture passe par des relais publics gratuits sans clé (cors.dev, codetabs, allorigins), essayés l'un après l'autre. Variation calculée par rapport à la clôture de la veille. Indicatif, non compté dans le patrimoine.</p><p><b>Non couverts :</b> récompenses CAKE de farm, prêts/emprunts (Aave…), positions V2 et V4, Aerodrome, autres réseaux, actifs hors chaîne. Le patrimoine net est donc ici égal aux actifs détectés (aucune dette n'est déduite).</p>
 <p><b>Prix :</b> DexScreener, paire la plus liquide de chaque token. <b>Fees</b> = tokensOwed + liquidité × (feeGrowthInside − feeGrowthInsideLast) / 2^128.</p>
 </details></section>
 </main>
@@ -735,20 +735,34 @@ async function refreshFriends(){if(frBusy)return;if(!FRIENDS.length){frLp=[];frT
 function removeFriend(a){FRIENDS=FRIENDS.filter(w=>w.addr!==a);saveWL();renderFriends()}
 Q('frForm').addEventListener('submit',e=>{e.preventDefault();if(addTo(FRIENDS,Q('frAddr').value,Q('frName').value,Q('frMsg'),'f')){Q('frAddr').value='';Q('frName').value='';renderFriends();frAt=0;if(!frBusy)refreshFriends()}});
 Q('frRef').addEventListener('click',()=>refreshFriends());
-/* ---------- Action TotalEnergies (TTE.PA) ---------- */
-const TTE={src:0,busy:false,last:null};
-async function tteTick(){if(TTE.busy||(document.hidden&&TTE.last))return;TTE.busy=true;
- const y='https://query1.finance.yahoo.com/v8/finance/chart/TTE.PA?interval=5m&range=1d',U=[y,'https://corsproxy.io/?url='+encodeURIComponent(y),'https://api.allorigins.win/raw?url='+encodeURIComponent(y)];
- let got=null;for(let i=0;i<U.length&&!got;i++){const k=(TTE.src+i)%U.length;try{const j=await getJson(U[k]),r=j?.chart?.result?.[0],m=r?.meta;if(m&&Number(m.regularMarketPrice)>0){got={m,r};TTE.src=k}}catch{}}
- TTE.busy=false;const kv=Q('kTte'),ks=Q('kTteS');
- if(!got){ks.textContent=TTE.last?'cours indisponible, dernier affiché ('+new Date(TTE.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':'cours indisponible (réseau)';return}
- const m=got.m,px=Number(m.regularMarketPrice),prev=Number(m.chartPreviousClose??m.previousClose),chg=prev>0?(px/prev-1)*100:null,cur=m.currency==='EUR'||!m.currency?'€':m.currency;
- const per=m.currentTradingPeriod?.regular,ns=Date.now()/1000,open=per&&ns>=per.start&&ns<per.end;
- const old=Number(kv.dataset.v);kv.textContent=fmt(px,2)+' '+cur;kv.dataset.v=px;kv.className=chg==null?'':chg>0.005?'up':chg<-0.005?'down':'flat';
+/* ---------- Action TotalEnergies (FR0000120271) : Boursorama en priorité ---------- */
+/* Boursorama et Yahoo n'autorisent pas les appels depuis une page web : on passe par des relais CORS gratuits, sans clé, testés l'un après l'autre */
+const PROXIES=[u=>'https://proxy.cors.dev/'+u,u=>'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+const TTE={busy:false,last:null,px:0,pts:[]};
+const num=v=>{const x=Number(String(v).replace(/[\s\u00a0\u202f]/g,'').replace('−','-').replace(',','.'));return Number.isFinite(x)?x:null};
+async function viaProxy(url,asJson){for(let i=0;i<PROXIES.length;i++){const k=(TTE.px+i)%PROXIES.length;
+ try{const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);const r=await fetch(PROXIES[k](url),{signal:c.signal,cache:'no-store'});clearTimeout(to);
+  if(!r.ok)continue;const t=await r.text();if(!t||t.length<50)continue;const v=asJson?JSON.parse(t):t;TTE.px=k;return v}catch{}}return null}
+async function fromBoursorama(){const h=await viaProxy('https://www.boursorama.com/cours/1rPTTE/',false);if(!h)return null;
+ const g=c=>{const m=h.match(new RegExp('c-instrument--'+c+'[^>]*>\\s*([^<]+?)\\s*<'));return m?m[1]:null};
+ const px=num(g('last'));if(!(px>0))return null;let prev=num(g('previousclose'));const vr=num((g('variation')||'').replace('%',''));
+ if(!(prev>0)&&vr!=null)prev=px/(1+vr/100);return{px,prev,src:'Boursorama'}}
+async function fromYahoo(){const j=await viaProxy('https://query1.finance.yahoo.com/v8/finance/chart/TTE.PA?interval=5m&range=1d',true);const r=j?.chart?.result?.[0],m=r?.meta;
+ if(!(Number(m?.regularMarketPrice)>0))return null;return{px:Number(m.regularMarketPrice),prev:Number(m.chartPreviousClose??m.previousClose)||null,src:'Yahoo',cl:(r.indicators?.quote?.[0]?.close||[]).filter(v=>v>0)}}
+function parisOpen(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);
+ const mn=Number(o.hour)*60+Number(o.minute);return !/sam|dim/i.test(o.weekday)&&mn>=540&&mn<1055}
+async function tteTick(){if(TTE.busy||(document.hidden&&TTE.last))return;TTE.busy=true;const kv=Q('kTte'),ks=Q('kTteS');
+ let d=null;try{d=await fromBoursorama()}catch{}if(!d)try{d=await fromYahoo()}catch{}TTE.busy=false;
+ if(!d){ks.textContent=TTE.last?'cours indisponible, dernier affiché ('+new Date(TTE.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':'cours indisponible (relais bloqués), nouvel essai dans 1 min';return}
+ const {px,prev}=d,chg=prev>0?(px/prev-1)*100:null,open=parisOpen();
+ const old=Number(kv.dataset.v);kv.textContent=fmt(px,2)+' €';kv.dataset.v=px;kv.className=chg==null?'':chg>0.005?'up':chg<-0.005?'down':'flat';
  if(Number.isFinite(old)&&old!==px){kv.style.transition='none';kv.style.opacity=.4;requestAnimationFrame(()=>{kv.style.transition='opacity .8s';kv.style.opacity=1})}
- const [ct]=chgTxt(chg);const t=m.regularMarketTime?new Date(m.regularMarketTime*1000):new Date();TTE.last=Date.now();
- ks.textContent=ct+(prev>0?' ('+(px-prev>=0?'+':'')+fmt(px-prev,2)+' '+cur+')':'')+' · '+(open?'séance ouverte':'marché fermé')+' · '+t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
- const sp=Q('tteSpark');sp.replaceChildren();const cl=(got.r.indicators?.quote?.[0]?.close||[]).filter(v=>v>0);
+ const [ct]=chgTxt(chg);TTE.last=Date.now();
+ ks.textContent=ct+(prev>0?' ('+(px-prev>=0?'+':'')+fmt(px-prev,2)+' €)':'')+' · '+(open?'séance ouverte':'marché fermé')+' · '+d.src+' '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ /* mini-courbe : points Yahoo si dispo, sinon les cours relevés par l'appli aujourd'hui */
+ const day=ymd(Date.now());try{const v=JSON.parse(localStorage.getItem('lp-monitor-tte')||'null');TTE.pts=v&&v.d===day?v.p:[]}catch{TTE.pts=[]}
+ if(open||!TTE.pts.length){TTE.pts.push(px);if(TTE.pts.length>600)TTE.pts=TTE.pts.slice(-600)}try{localStorage.setItem('lp-monitor-tte',JSON.stringify({d:day,p:TTE.pts}))}catch{}
+ const cl=d.cl&&d.cl.length>1?d.cl:TTE.pts;const sp=Q('tteSpark');sp.replaceChildren();
  if(cl.length>1){const lo=Math.min(...cl,prev>0?prev:Infinity),hi=Math.max(...cl,prev>0?prev:-Infinity),Yy=v=>24-(v-lo)/((hi-lo)||1)*22;
   if(prev>0)sp.append(SVG('line',{x1:0,x2:120,y1:Yy(prev),y2:Yy(prev),stroke:'#5d7394','stroke-dasharray':'2 3','stroke-width':.8}));
   sp.append(SVG('polyline',{points:cl.map((v,i)=>(i/(cl.length-1)*120).toFixed(1)+','+Yy(v).toFixed(1)).join(' '),fill:'none',stroke:chg>=0?'#67e9ad':'#ff8f8f','stroke-width':1.5,'vector-effect':'non-scaling-stroke'}))}}
