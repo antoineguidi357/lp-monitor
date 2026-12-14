@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V8.1 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V9.0 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 body{background:#0b1424;color:#edf4ff;font:15px system-ui;margin:0;padding:22px}main{max-width:1280px;margin:auto}h1{margin:0}h2{margin:0 0 8px}h3{margin:16px 0 6px;font-size:15px;color:#c9d8ee}.sub,.muted{color:#9fb3d0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:16px 0}.card,section{background:#18253b;border:1px solid #354762;border-radius:13px;padding:17px}
@@ -12,7 +12,9 @@ svg.hist{width:100%;height:230px;background:#0d1b2f;border-radius:8px}a{color:#8
 .tag{font-size:12px;padding:3px 8px;border-radius:999px;background:#22324c}.tag.bsc{background:#3a3214;color:#ffd36b}.tag.base{background:#14284a;color:#8ab8ff}.tag.robinhood{background:#16361f;color:#a6f28a}
 .xbtn{background:#3a2230;color:#ffb3c1;border-radius:50%;width:30px;height:30px;padding:0;font-size:15px;line-height:30px;margin:0 0 0 6px;flex:none}.xbtn:hover{background:#6a2a3c;color:#fff}
 .whead .wr{display:flex;align-items:center;gap:6px;min-width:0}.addbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.addbar input{flex:1 1 220px;min-width:0;max-width:none}.addbar input.nm{flex:0 1 170px}
-#tteSpark{width:100%;height:26px;display:block;margin-top:6px}.fus{color:#c792ea}
+#tteSpark{width:100%;height:26px;display:block;margin-top:6px}
+.stk .wtot input{width:120px;font-size:16px;text-align:right;margin-top:4px}.stk .px{font-size:20px}.dvf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.dvf input,.dvf select{font-size:15px}.dvf input[type=number]{width:110px}
+.dvok{color:#67e9ad}.dvwait{color:#ffd36b}.stk h2 small{font-size:12px;color:#9fb3d0;font-weight:400;margin-left:6px}.fus{color:#c792ea}
 .bar{position:relative;width:140px;height:10px;background:#0d1b2f;border:1px solid #334761;border-radius:5px}.bar .z{position:absolute;top:0;height:8px;background:#2f8f6f;border-radius:4px}.bar .m{position:absolute;top:-4px;width:2px;height:16px;background:#fff}
 .alloc{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:24px;align-items:center}@media(max-width:760px){.alloc{grid-template-columns:1fr}}
 .donut{width:100%;max-width:280px;margin:auto;display:block}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
@@ -32,7 +34,7 @@ main>h1,main>.sub{display:none}
 #mbar .t{flex:1;min-width:0}#mbar b{display:block;font-size:16px}#mbar small{display:block;color:#9fb3d0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mbar button{margin:0;padding:9px 13px;font-size:17px;line-height:1}
 #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:#111d31;border-top:1px solid #354762;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-#mnav button{flex:1;background:none;color:#9fb3d0;margin:0;padding:6px 2px;font-size:11px;font-weight:600;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#mnav button{flex:1;min-width:0;overflow:hidden;background:none;color:#9fb3d0;margin:0;padding:6px 1px;font-size:10px;font-weight:600;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
 #mnav button i{font-style:normal;font-size:19px;line-height:1.1}#mnav button.on{color:#40d5b0;background:#18253b}
 body.tabs [data-tab]:not(.show){display:none!important}
 .grid{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.card{padding:11px;font-size:12.5px;border-radius:11px}
@@ -59,7 +61,7 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 }
 </style></head><body><main>
 <div id="mbar"><div class="t"><b>🏛️ LP Monitor</b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
-<h1>🏛️ LP Monitor V8.1 · Patrimoine</h1>
+<h1>🏛️ LP Monitor V9.0 · Patrimoine</h1>
 <p class="sub">Bilan crypto par portefeuille · BNB Chain + Base + Robinhood Chain + Bitcoin (Bitstack) · tokens + positions LP V3 · lecture seule</p>
 
 <div class="grid">
@@ -102,6 +104,8 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 <p id="autoMsg" class="muted" role="status">—</p>
 <p class="muted" style="font-size:12px">Le RPC historique doit accepter les appels « archive » (état passé) et eth_getLogs. Le premier scan d'une position ancienne peut prendre quelques minutes (surtout sur BSC) ; il reprend là où il s'est arrêté et n'est fait qu'une fois, ensuite seuls les nouveaux blocs sont lus. Prix historiques : DefiLlama.</p>
 </section>
+<section id="stkSec"><h2>📈 Portefeuille actions</h2><form class="addbar" id="stkForm" autocomplete="off"><input id="stkCode" type="search" placeholder="🔍 Code ISIN (ex. FR0000120271) ou ticker" aria-label="Code ISIN de l'action"><button type="submit">Ajouter la ligne</button></form><p id="stkMsg" class="muted" role="status" style="font-size:13px">Ajoute autant de lignes que tu veux. Cours actualisés toutes les 60 s et à chaque relevé du dashboard.</p><div class="wtot" id="stkTot"></div></section>
+<div id="stocks"></div>
 <section id="frSec"><h2>👥 Suivis · amis et wallets observés</h2><p class="muted" style="font-size:13px">Totalement séparé de ton patrimoine : ces wallets ne sont comptés ni dans le patrimoine net, ni dans l'historique, ni dans les fees, ni dans les alertes. Lecture seule, actualisée toutes les 5 min.</p><form class="addbar" id="frForm" autocomplete="off"><input id="frAddr" type="search" placeholder="🔍 Coller l'adresse 0x… d'un wallet à suivre" aria-label="Adresse du wallet à suivre"><input id="frName" class="nm" placeholder="Surnom (ex. Julien)" aria-label="Surnom"><button type="submit">Suivre</button></form><p><button type="button" id="frRef" class="sec">Actualiser les suivis</button> <span id="frMsg" class="muted" role="status">—</span></p><div class="wtot" id="frTot"></div><ul id="frWarn" class="warn" style="font-size:13px"></ul></section>
 <div id="friends"></div>
 <section><h2>📅 Fees générés par jour</h2>
@@ -143,11 +147,11 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 <p><b>Tokens :</b> BNB et ETH natifs + une liste blanche de tokens connus par réseau (stablecoins, ETH, BTC, CAKE, AERO…) + tous les tokens présents dans tes positions LP. Les tokens reçus par airdrop non sollicité sont volontairement ignorés : ce sont presque toujours des scams. Pour suivre un token supplémentaire, ajoute son adresse dans <code>EXTRA_TOKENS</code> en haut du script.</p>
 <p><b>Positions LP :</b> PancakeSwap V3 et Uniswap V3 sur BNB Chain et Base, y compris les positions PancakeSwap en farm. Les NFT listés dans <code>EXCLUDED_NFT</code> (ex. #6499314) et ceux que tu masques avec le bouton « Masquer » sont exclus. Une position dont un token n'a pas de prix de marché n'est pas comptée dans le patrimoine.</p>
 <p><b>Bitcoin · Bitstack :</b> Bitstack est une app conservatrice sans solde consultable publiquement : la quantité est saisie à la main. Prix BTC : mempool.space, CoinGecko en secours.</p>
-<p><b>Robinhood Chain (ID 4663) :</b> ETH natif, WETH, USDG + tokens des LP, positions Uniswap V3. Les stock tokens sont valorisés au prix de leur pool DexScreener. Tant que tu n'as rien sur ce réseau, une panne de son RPC ne bloque pas l'enregistrement du patrimoine.</p><p><b>Action TotalEnergies (TTE, Euronext Paris) :</b> cours en euros lu sur la page Boursorama (temps réel Euronext), Yahoo Finance en secours, rafraîchi toutes les 60 s. Ces sites n'autorisent pas l'appel direct depuis une appli web : la lecture passe par des relais publics gratuits sans clé (cors.dev, codetabs, allorigins), essayés l'un après l'autre. Variation calculée par rapport à la clôture de la veille. Indicatif, non compté dans le patrimoine.</p><p><b>Non couverts :</b> récompenses CAKE de farm, prêts/emprunts (Aave…), positions V2 et V4, Aerodrome, autres réseaux, actifs hors chaîne. Le patrimoine net est donc ici égal aux actifs détectés (aucune dette n'est déduite).</p>
+<p><b>Robinhood Chain (ID 4663) :</b> ETH natif, WETH, USDG + tokens des LP, positions Uniswap V3. Les stock tokens sont valorisés au prix de leur pool DexScreener. Tant que tu n'as rien sur ce réseau, une panne de son RPC ne bloque pas l'enregistrement du patrimoine.</p><p><b>Action TotalEnergies (TTE, Euronext Paris) :</b> cours en euros lu sur la page Boursorama (temps réel Euronext), Yahoo Finance en secours, rafraîchi toutes les 60 s. Ces sites n'autorisent pas l'appel direct depuis une appli web : la lecture passe par des relais publics gratuits sans clé (cors.dev, codetabs, allorigins), essayés l'un après l'autre.</p><p><b>Portefeuille actions :</b> chaque ligne est retrouvée par son code ISIN sur Boursorama (Yahoo Finance en secours), puis son cours est relu toutes les 60 s via les mêmes relais publics que TTE. Montant = cours × (actions saisies + actions issues des dividendes). <b>Dividendes réinvestis :</b> le jour de la date saisie (au premier relevé de la journée, ou à la prochaine ouverture de l'appli), le dividende (montant par action × actions détenues, ou montant total saisi) est converti en actions au cours de ce moment-là, et ces actions s'ajoutent au total. Supprimer un dividende retire les actions qu'il avait ajoutées. Le portefeuille actions (en €) n'est pas compté dans le patrimoine crypto (en $).</p><p><b>Non couverts :</b> récompenses CAKE de farm, prêts/emprunts (Aave…), positions V2 et V4, Aerodrome, autres réseaux, actifs hors chaîne. Le patrimoine net est donc ici égal aux actifs détectés (aucune dette n'est déduite).</p>
 <p><b>Prix :</b> DexScreener, paire la plus liquide de chaque token. <b>Fees</b> = tokensOwed + liquidité × (feeGrowthInside − feeGrowthInsideLast) / 2^128.</p>
 </details></section>
 </main>
-<nav id="mnav" aria-label="Navigation"><button type="button" data-go="res"><i>🏠</i>Résumé</button><button type="button" data-go="pat"><i>🥧</i>Patrimoine</button><button type="button" data-go="pos"><i>💧</i>Positions</button><button type="button" data-go="fee"><i>📅</i>Fees</button><button type="button" data-go="ami"><i>👥</i>Suivis</button><button type="button" data-go="reg"><i>🔔</i>Réglages</button></nav><div id="toasts" aria-live="polite"></div>
+<nav id="mnav" aria-label="Navigation"><button type="button" data-go="res"><i>🏠</i>Résumé</button><button type="button" data-go="pat"><i>🥧</i>Patrimoine</button><button type="button" data-go="pos"><i>💧</i>Positions</button><button type="button" data-go="fee"><i>📅</i>Fees</button><button type="button" data-go="act"><i>📈</i>Actions</button><button type="button" data-go="ami"><i>👥</i>Suivis</button><button type="button" data-go="reg"><i>🔔</i>Réglages</button></nav><div id="toasts" aria-live="polite"></div>
 <script>(()=>{'use strict';
 /* ====================== CONFIGURATION ====================== */
 const DEF_WALLETS=[
@@ -504,13 +508,11 @@ function renderFees(){const H=3600000,now=Date.now(),S=posStats(),keys=Object.ke
   P.push({k:t,m:days.get(t)||null,cur:t===today,fus:!!fStore.months[ym]?.merged,lab:d.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit'})+(t===today?' (en cours)':''),ax:d.toLocaleDateString('fr-FR',feeDays>14?{day:'2-digit'}:{weekday:'short',day:'2-digit'})})}
  const used=toks.filter(t=>P.some(p=>(p.m?.get(t)||0)>0));
  const lg=Q('feeLegend');lg.replaceChildren(...used.map(t=>{const s=el('span',null);s.style.marginRight='16px';const d=el('span','dot');d.style.background=col[t];s.append(d,document.createTextNode(t==='Stablecoins'?'USD (stablecoins)':t+(feeUnit(t).u==='sats'?' (sats)':'')));return s}));
- /* tableau détail */
  Q('feeDayT').textContent=isM?'Détail par mois':'Détail par jour';
  const hd=Q('feeDayHead'),bd=Q('feeDays');hd.replaceChildren();bd.replaceChildren();
  const hr=el('tr');hr.append(el('th',null,isM?'Mois':'Jour'));for(const t of used){const th=el('th','n'),d=el('span','dot');d.style.background=col[t];th.append(d,document.createTextNode(uName(t)));hr.append(th)}hd.append(hr);
  for(const p of P.slice().reverse()){const m=p.m;if(!m||!m.size)continue;const tr=el('tr');tr.append(el('td',p.cur?'ok':null,p.lab));for(const t of used){const v=m.get(t)||0;tr.append(el('td','n',v>0?feeFmt(t,v).replace(/ \S+$/,''):'0'))}bd.append(tr)}
  if(!bd.children.length)bd.append(el('tr',null,P.some(p=>p.fus)?'Période fusionnée : voir la vue « Par mois » ou l\'historique mensuel.':'Aucun relevé sur la période.'));
- /* graphe barres groupées */
  const svg=Q('feeChart');svg.replaceChildren();const T=(x,y,t,a={})=>{const e=SVG('text',{x,y,fill:'#a8bddb','font-size':11,...a});e.textContent=t;svg.append(e);return e};
  if(!used.length){T(20,130,P.some(p=>p.fus)?'Mois fusionné : passe en vue « Par mois » pour voir le total':'En attente de relevés : les fees apparaissent après 2 relevés (≈ 10 min)',{'font-size':15});return}
  const L=62,R=835,TOP=14,BOT=222,GW=(R-L)/P.length,pad=Math.min(14,GW*0.18),BW=Math.max(1,(GW-2*pad)/used.length),LABR=P.length<=12&&BW>=11?64:8,every=Math.max(1,Math.ceil(P.length*24/(R-L)));
@@ -680,7 +682,7 @@ async function refresh(force){if(busy){if(force===true)again=true;return}busy=tr
   Q('msg').className=fail?'warn':'muted';setTimeout(()=>autoRun(false),0)}
  catch(e){Q('msg').textContent='Erreur : '+e.message;Q('msg').className='err'}
  finally{Q('warn').replaceChildren(...warn.map(x=>el('li',null,x)));busy=false;Q('refresh').disabled=Q('rescan').disabled=false;
-  if(again){again=false;setTimeout(()=>refresh(true),0)}else if(FRIENDS.length&&Date.now()-frAt>5*60000)setTimeout(refreshFriends,500)}}
+  setTimeout(()=>stocksTick(true),0);if(again){again=false;setTimeout(()=>refresh(true),0)}else if(FRIENDS.length&&Date.now()-frAt>5*60000)setTimeout(refreshFriends,500)}}
 function schedule(){clearInterval(timer);timer=setInterval(refresh,Math.max(60,Number(Q('every').value)||120)*1000)}
 
 Q('refresh').addEventListener('click',()=>refresh(false));Q('rescan').addEventListener('click',()=>refresh(true));Q('every').addEventListener('change',schedule);
@@ -735,37 +737,127 @@ async function refreshFriends(){if(frBusy)return;if(!FRIENDS.length){frLp=[];frT
 function removeFriend(a){FRIENDS=FRIENDS.filter(w=>w.addr!==a);saveWL();renderFriends()}
 Q('frForm').addEventListener('submit',e=>{e.preventDefault();if(addTo(FRIENDS,Q('frAddr').value,Q('frName').value,Q('frMsg'),'f')){Q('frAddr').value='';Q('frName').value='';renderFriends();frAt=0;if(!frBusy)refreshFriends()}});
 Q('frRef').addEventListener('click',()=>refreshFriends());
-/* ---------- Action TotalEnergies (FR0000120271) : Boursorama en priorité ---------- */
-/* Boursorama et Yahoo n'autorisent pas les appels depuis une page web : on passe par des relais CORS gratuits, sans clé, testés l'un après l'autre */
+/* ---------- Cours boursiers : Boursorama en priorité, Yahoo en secours ---------- */
+/* Boursorama et Yahoo n'autorisent pas les appels depuis une page web : relais CORS gratuits, sans clé, testés l'un après l'autre */
 const PROXIES=[u=>'https://proxy.cors.dev/'+u,u=>'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
-const TTE={busy:false,last:null,px:0,pts:[]};
-const num=v=>{const x=Number(String(v).replace(/[\s\u00a0\u202f]/g,'').replace('−','-').replace(',','.'));return Number.isFinite(x)?x:null};
-async function viaProxy(url,asJson){for(let i=0;i<PROXIES.length;i++){const k=(TTE.px+i)%PROXIES.length;
+const TTE={busy:false,last:null,pts:[]};let pxIdx=0;
+const num=v=>{if(v==null)return null;const x=Number(String(v).replace(/[\s\u00a0\u202f]/g,'').replace('−','-').replace(',','.'));return Number.isFinite(x)?x:null};
+async function viaProxy(url,asJson){for(let i=0;i<PROXIES.length;i++){const k=(pxIdx+i)%PROXIES.length;
  try{const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);const r=await fetch(PROXIES[k](url),{signal:c.signal,cache:'no-store'});clearTimeout(to);
-  if(!r.ok)continue;const t=await r.text();if(!t||t.length<50)continue;const v=asJson?JSON.parse(t):t;TTE.px=k;return v}catch{}}return null}
-async function fromBoursorama(){const h=await viaProxy('https://www.boursorama.com/cours/1rPTTE/',false);if(!h)return null;
- const g=c=>{const m=h.match(new RegExp('c-instrument--'+c+'[^>]*>\\s*([^<]+?)\\s*<'));return m?m[1]:null};
+  if(!r.ok)continue;const t=await r.text();if(!t||t.length<50)continue;const v=asJson?JSON.parse(t):t;pxIdx=k;return v}catch{}}return null}
+const decH=x=>String(x||'').replace(/&amp;/g,'&').replace(/&#0?39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+function parseBourso(h){const g=c=>{const m=h.match(new RegExp('c-instrument--'+c+'[^>]*>\\s*([^<]+?)\\s*<'));return m?m[1]:null};
  const px=num(g('last'));if(!(px>0))return null;let prev=num(g('previousclose'));const vr=num((g('variation')||'').replace('%',''));
- if(!(prev>0)&&vr!=null)prev=px/(1+vr/100);return{px,prev,src:'Boursorama'}}
-async function fromYahoo(){const j=await viaProxy('https://query1.finance.yahoo.com/v8/finance/chart/TTE.PA?interval=5m&range=1d',true);const r=j?.chart?.result?.[0],m=r?.meta;
- if(!(Number(m?.regularMarketPrice)>0))return null;return{px:Number(m.regularMarketPrice),prev:Number(m.chartPreviousClose??m.previousClose)||null,src:'Yahoo',cl:(r.indicators?.quote?.[0]?.close||[]).filter(v=>v>0)}}
+ if(!(prev>0)&&vr!=null)prev=px/(1+vr/100);
+ const nm=h.match(/c-faceplate__company-link[^>]*>\s*([^<]+?)\s*</)||h.match(/property="og:title"\s+content="([^"]+)"/)||h.match(/<title>\s*([^<]+?)\s*<\/title>/);
+ const sym=h.match(/\/cours\/([0-9A-Za-z.\-]+)\//),cur=h.match(/c-faceplate__price-currency[^>]*>\s*([^<]+?)\s*</);
+ return{px,prev,name:nm?decH(nm[1]).replace(/^Cours\s+(de\s+)?/i,'').split(/\s[-|:]\s/)[0].slice(0,50):null,bp:sym?sym[1]:null,cur:cur?decH(cur[1]):'EUR',src:'Boursorama'}}
+async function boursoQuote(path){const h=await viaProxy('https://www.boursorama.com'+path,false);return h?parseBourso(h):null}
+async function yahooQuote(ys){const j=await viaProxy('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(ys)+'?interval=5m&range=1d',true);const r=j?.chart?.result?.[0],m=r?.meta;
+ if(!(Number(m?.regularMarketPrice)>0))return null;return{px:Number(m.regularMarketPrice),prev:Number(m.chartPreviousClose??m.previousClose)||null,cur:m.currency||'EUR',name:m.shortName||m.longName||null,src:'Yahoo',cl:(r.indicators?.quote?.[0]?.close||[]).filter(v=>v>0)}}
+async function yahooFind(q){const j=await viaProxy('https://query1.finance.yahoo.com/v1/finance/search?q='+encodeURIComponent(q)+'&quotesCount=5&newsCount=0',true);
+ const L=(j?.quotes||[]).filter(x=>x.symbol&&/EQUITY|ETF|MUTUALFUND/i.test(x.quoteType||'EQUITY'));const best=L.find(x=>/\.PA$/.test(x.symbol))||L[0];return best?{ys:best.symbol,name:best.shortname||best.longname||null}:null}
+/* cours d'une ligne : chemin Boursorama connu, sinon Yahoo */
+async function quoteLine(l){let d=null;if(l.bp)try{d=await boursoQuote('/cours/'+l.bp+'/')}catch{}
+ if(!d&&l.ys)try{d=await yahooQuote(l.ys)}catch{}return d}
+/* résolution d'un code ISIN ou ticker */
+async function resolveCode(code){let d=null;try{d=await boursoQuote('/recherche/?query='+encodeURIComponent(code))}catch{}
+ let y=null;try{y=await yahooFind(code)}catch{}
+ if(!d&&y)try{d=await yahooQuote(y.ys)}catch{}
+ if(!d)return null;return{px:d.px,prev:d.prev,cur:d.cur,name:d.name||y?.name||code,bp:d.bp||null,ys:y?.ys||null,src:d.src}}
 function parisOpen(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);
  const mn=Number(o.hour)*60+Number(o.minute);return !/sam|dim/i.test(o.weekday)&&mn>=540&&mn<1055}
+const curSym=c=>!c||/^EUR$/i.test(c)?'€':/^USD$/i.test(c)?'$':/^GBp$/.test(c)?'p':c;
 async function tteTick(){if(TTE.busy||(document.hidden&&TTE.last))return;TTE.busy=true;const kv=Q('kTte'),ks=Q('kTteS');
- let d=null;try{d=await fromBoursorama()}catch{}if(!d)try{d=await fromYahoo()}catch{}TTE.busy=false;
+ let d=null;try{d=await quoteLine({bp:'1rPTTE',ys:'TTE.PA'})}catch{}TTE.busy=false;
  if(!d){ks.textContent=TTE.last?'cours indisponible, dernier affiché ('+new Date(TTE.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':'cours indisponible (relais bloqués), nouvel essai dans 1 min';return}
  const {px,prev}=d,chg=prev>0?(px/prev-1)*100:null,open=parisOpen();
  const old=Number(kv.dataset.v);kv.textContent=fmt(px,2)+' €';kv.dataset.v=px;kv.className=chg==null?'':chg>0.005?'up':chg<-0.005?'down':'flat';
  if(Number.isFinite(old)&&old!==px){kv.style.transition='none';kv.style.opacity=.4;requestAnimationFrame(()=>{kv.style.transition='opacity .8s';kv.style.opacity=1})}
  const [ct]=chgTxt(chg);TTE.last=Date.now();
  ks.textContent=ct+(prev>0?' ('+(px-prev>=0?'+':'')+fmt(px-prev,2)+' €)':'')+' · '+(open?'séance ouverte':'marché fermé')+' · '+d.src+' '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
- /* mini-courbe : points Yahoo si dispo, sinon les cours relevés par l'appli aujourd'hui */
  const day=ymd(Date.now());try{const v=JSON.parse(localStorage.getItem('lp-monitor-tte')||'null');TTE.pts=v&&v.d===day?v.p:[]}catch{TTE.pts=[]}
  if(open||!TTE.pts.length){TTE.pts.push(px);if(TTE.pts.length>600)TTE.pts=TTE.pts.slice(-600)}try{localStorage.setItem('lp-monitor-tte',JSON.stringify({d:day,p:TTE.pts}))}catch{}
  const cl=d.cl&&d.cl.length>1?d.cl:TTE.pts;const sp=Q('tteSpark');sp.replaceChildren();
  if(cl.length>1){const lo=Math.min(...cl,prev>0?prev:Infinity),hi=Math.max(...cl,prev>0?prev:-Infinity),Yy=v=>24-(v-lo)/((hi-lo)||1)*22;
   if(prev>0)sp.append(SVG('line',{x1:0,x2:120,y1:Yy(prev),y2:Yy(prev),stroke:'#5d7394','stroke-dasharray':'2 3','stroke-width':.8}));
   sp.append(SVG('polyline',{points:cl.map((v,i)=>(i/(cl.length-1)*120).toFixed(1)+','+Yy(v).toFixed(1)).join(' '),fill:'none',stroke:chg>=0?'#67e9ad':'#ff8f8f','stroke-width':1.5,'vector-effect':'non-scaling-stroke'}))}}
+/* ---------- Portefeuille actions ---------- */
+const SKEY='lp-monitor-stocks';let STK=[];
+try{const v=JSON.parse(localStorage.getItem(SKEY)||'[]');if(Array.isArray(v))STK=v.filter(x=>x&&x.code).map(x=>({...x,divs:Array.isArray(x.divs)?x.divs:[]}))}catch{}
+const saveStk=()=>{try{localStorage.setItem(SKEY,JSON.stringify(STK))}catch{}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const isinOk=c=>/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(c);
+const dvAdded=l=>l.divs.reduce((s,d)=>s+(d.ap?.add||0),0);
+const totQty=l=>(Number(l.q)||0)+dvAdded(l);
+const eur=(v,c)=>Number.isFinite(v)?fmt(v,2)+' '+curSym(c):'—';
+const frDate=d=>{const [y,m,j]=d.split('-');return j+'/'+m+'/'+y};
+/* dividendes échus : conversion en actions au cours du jour, dans l'ordre des dates */
+function applyDivs(l){if(!(l.px>0))return false;const today=ymd(Date.now());let ch=false;
+ const L=l.divs.slice().sort((a,b)=>a.d.localeCompare(b.d));
+ for(const d of L){if(d.ap||d.d>today)continue;
+  const held=(Number(l.q)||0)+L.filter(x=>x.ap&&x!==d&&x.d<=d.d).reduce((s,x)=>s+x.ap.add,0);
+  const cash=d.mode==='tot'?Number(d.a):Number(d.a)*held;if(!(cash>0))continue;
+  d.ap={px:l.px,add:cash/l.px,cash,held,at:Date.now()};ch=true;
+  try{notify('💶 Dividende '+(l.name||l.code),eur(cash,l.cur)+' réinvesti à '+eur(l.px,l.cur)+' → +'+fmt(cash/l.px,4)+' action(s) · total '+fmt(totQty(l),4),'div-'+l.id+d.id)}catch{}}
+ return ch}
+let stkBusy=false,stkAt=0;
+async function stocksTick(force){if(stkBusy||!STK.length||(document.hidden&&!force&&stkAt))return;stkBusy=true;let ok=0;
+ for(const l of STK){try{const d=await quoteLine(l);if(d){l.px=d.px;l.prev=d.prev;l.src=d.src;l.at=Date.now();if(d.cur)l.cur=d.cur;if(!l.name&&d.name)l.name=d.name;ok++;applyDivs(l)}}catch{}}
+ stkAt=Date.now();saveStk();stkBusy=false;
+ Q('stkMsg').textContent=ok===STK.length?'Cours mis à jour à '+new Date().toLocaleTimeString('fr-FR')+' · séance '+(parisOpen()?'ouverte':'fermée')+' · prochaine mise à jour dans 60 s':ok+'/'+STK.length+' cours mis à jour à '+new Date().toLocaleTimeString('fr-FR')+' (relais lents, dernier cours connu affiché)';
+ Q('stkMsg').className=ok===STK.length?'muted':'warn';renderStocks()}
+function renderStocks(){const box=Q('stocks');if(box.contains(document.activeElement))return;box.replaceChildren();
+ let tot=0,day=0,divs=0,cur=null;
+ for(const l of STK){const tq=totQty(l),val=l.px>0?tq*l.px:null,chg=l.px>0&&l.prev>0?(l.px/l.prev-1)*100:null;
+  if(val!=null){tot+=val;if(l.prev>0)day+=tq*(l.px-l.prev);cur=cur||l.cur}divs+=l.divs.reduce((s,d)=>s+(d.ap?.cash||0),0);
+  const sec=el('section','stk'),head=el('div','whead'),right=el('div','wr'),x=el('button','xbtn','✕');x.type='button';x.title='Supprimer cette ligne';x.setAttribute('aria-label','Supprimer '+(l.name||l.code));
+  x.addEventListener('click',()=>{if(confirm('Supprimer la ligne « '+(l.name||l.code)+' » et ses dividendes ?')){STK=STK.filter(z=>z.id!==l.id);saveStk();renderStocks()}});
+  const h2=el('h2',null,'📈 '+(l.name||l.code));h2.append(el('small',null,l.code));right.append(x);head.append(h2,right);sec.append(head);
+  const g=el('div','wtot');
+  {const d=el('div',null,'Cours');const b=el('b','px '+(chg==null?'':chg>0.005?'ok':chg<-0.005?'err':''),l.px>0?eur(l.px,l.cur):'…');d.append(b);
+   d.append(el('div','muted',chg!=null?chgTxt(chg)[0]+' aujourd\'hui':l.at?'':'recherche du cours…'));if(l.src)d.title='Source : '+l.src+(l.at?' · '+new Date(l.at).toLocaleTimeString('fr-FR'):'');g.append(d)}
+  {const d=el('div',null,'Actions détenues'),i=el('input');i.type='number';i.min='0';i.step='any';i.inputMode='decimal';i.placeholder='0';i.value=l.q?String(l.q):'';i.setAttribute('aria-label','Nombre d\'actions '+(l.name||l.code));
+   i.addEventListener('change',()=>{const v=Number(String(i.value).replace(',','.'));l.q=v>=0&&v<1e9?v:0;saveStk();i.blur();renderStocks()});d.append(document.createElement('br'),i);g.append(d)}
+  {const d=el('div',null,'Actions issues des dividendes');d.append(el('b','dvok','+'+fmt(dvAdded(l),4)));g.append(d)}
+  {const d=el('div',null,'Total actions');d.append(el('b',null,fmt(tq,4)));g.append(d)}
+  {const d=el('div',null,'Montant');d.append(el('b',null,val!=null?eur(val,l.cur):'—'));if(val!=null&&l.prev>0){const dv=tq*(l.px-l.prev);d.append(el('div',dv>=0?'ok':'err',(dv>=0?'+':'')+eur(dv,l.cur)+' sur la journée'))}g.append(d)}
+  sec.append(g);
+  /* dividendes */
+  sec.append(el('h3',null,'💶 Coupons / dividendes'));
+  const L=l.divs.slice().sort((a,b)=>b.d.localeCompare(a.d));
+  if(L.length){const wrap=el('div','scroll'),t=el('table'),th=el('thead'),hr=el('tr');for(const c of ['Date','Montant','Statut',''])hr.append(el('th',null,c));th.append(hr);const tb=el('tbody');
+   for(const d of L){const tr=el('tr'),del=el('button','mini','Supprimer');del.type='button';
+    del.addEventListener('click',()=>{if(confirm('Supprimer le dividende du '+frDate(d.d)+(d.ap?' ? Les '+fmt(d.ap.add,4)+' action(s) ajoutées seront retirées.':' ?'))){l.divs=l.divs.filter(z=>z.id!==d.id);saveStk();renderStocks()}});
+    const st=d.ap?el('td','dvok','✔ Réinvesti : '+eur(d.ap.cash,l.cur)+' à '+eur(d.ap.px,l.cur)+' → +'+fmt(d.ap.add,4)+' action(s)'):el('td','dvwait',d.d>ymd(Date.now())?'⏳ À venir':'⏳ En attente du cours');
+    const ac=el('td');ac.append(del);tr.append(el('td',null,frDate(d.d)),el('td','n',eur(Number(d.a),l.cur)+(d.mode==='tot'?' (total)':' / action')),st,ac);tb.append(tr)}
+   t.append(th,tb);wrap.append(t);sec.append(wrap)}
+  else sec.append(el('p','muted','Aucun dividende saisi.'));
+  const f=el('form','dvf');f.autocomplete='off';
+  const di=el('input');di.type='date';di.required=true;di.setAttribute('aria-label','Date du dividende');
+  const ai=el('input');ai.type='number';ai.min='0';ai.step='any';ai.inputMode='decimal';ai.placeholder='Montant';ai.required=true;ai.setAttribute('aria-label','Montant du dividende');
+  const mo=el('select');for(const [v,t] of [['ps',curSym(l.cur)+' par action'],['tot',curSym(l.cur)+' au total']]){const o=el('option',null,t);o.value=v;mo.append(o)}mo.setAttribute('aria-label','Type de montant');
+  const sb=el('button',null,'Ajouter le dividende');sb.type='submit';const fm=el('span','muted');fm.setAttribute('role','status');
+  f.append(di,ai,mo,sb,fm);
+  f.addEventListener('submit',e=>{e.preventDefault();const a=Number(String(ai.value).replace(',','.'));
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(di.value)){fm.textContent='Date invalide.';fm.className='err';return}
+   if(!(a>0)||a>1e9){fm.textContent='Montant invalide.';fm.className='err';return}
+   l.divs.push({id:uid(),d:di.value,a,mode:mo.value});applyDivs(l);saveStk();document.activeElement?.blur?.();renderStocks()});
+  sec.append(f);box.append(sec)}
+ if(!STK.length){const sec=el('section');sec.append(el('p','muted','Aucune ligne : saisis un code ISIN dans la barre ci-dessus (ex. FR0000120271 pour TotalEnergies).'));box.append(sec)}
+ const bx=Q('stkTot');bx.replaceChildren();
+ if(STK.length)for(const [k,v,c] of [['Valeur du portefeuille',eur(tot,cur)],['Variation du jour',(day>=0?'+':'')+eur(day,cur),day>=0?'ok':'err'],['Dividendes réinvestis',eur(divs,cur)],['Lignes',String(STK.length)]]){const d=el('div',null,k);d.append(el('b',c||null,v));bx.append(d)}}
+Q('stkForm').addEventListener('submit',async e=>{e.preventDefault();const code=String(Q('stkCode').value).trim().toUpperCase().replace(/\s+/g,'');const m=Q('stkMsg');
+ if(!/^[A-Z0-9.\-]{1,20}$/.test(code)){m.textContent='Code invalide : saisis un ISIN (12 caractères, ex. FR0000120271) ou un ticker.';m.className='err';return}
+ if(STK.some(l=>l.code===code)){m.textContent='Cette action est déjà dans ton portefeuille.';m.className='warn';return}
+ const btn=Q('stkForm').querySelector('button');btn.disabled=true;m.textContent='Recherche de '+code+'…';m.className='muted';
+ try{const r=await resolveCode(code);
+  if(!r){m.textContent='Action introuvable ou relais indisponibles pour '+code+(isinOk(code)?'':' (vérifie le code ISIN)')+'. Réessaie dans un instant.';m.className='err';return}
+  STK.push({id:uid(),code,name:r.name,bp:r.bp,ys:r.ys,cur:r.cur,px:r.px,prev:r.prev,src:r.src,at:Date.now(),q:0,divs:[]});saveStk();Q('stkCode').value='';
+  m.textContent='✅ '+r.name+' ajoutée ('+eur(r.px,r.cur)+'). Saisis maintenant ton nombre d\'actions.';m.className='ok';renderStocks()}
+ finally{btn.disabled=false}});
+setInterval(()=>stocksTick(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)stocksTick(false)});
+
 setInterval(tteTick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tteTick()});
 /* ---------- Fees : fusion, sauvegarde, restauration ---------- */
 Q('feeMons').addEventListener('click',e=>{const b=e.target.closest('button[data-ym]');if(!b)return;const ym=b.dataset.ym;
@@ -780,7 +872,7 @@ Q('feeImp').addEventListener('change',async()=>{const f=Q('feeImp').files?.[0];Q
   for(const k in j.days)if(/^\d{4}-\d{2}-\d{2}$/.test(k))D[k]=cl(j.days[k]);for(const k in j.months)if(/^\d{4}-\d{2}$/.test(k))M[k]={merged:true,tok:cl(j.months[k].tok||{}),n:Number(j.months[k].n)||0};
   if(!confirm('Remplacer l\'historique des fees actuel par cette sauvegarde ('+Object.keys(D).length+' jours, '+Object.keys(M).length+' mois) ?'))return;
   fStore.days=D;fStore.months=M;saveFS();renderFees();alert('Historique restauré.')}catch(e){alert('Restauration impossible : '+e.message)}});
-chart();renderFees();renderFriends();tteTick();refresh(true);schedule();
+chart();renderFees();renderFriends();renderStocks();tteTick();stocksTick(true);refresh(true);schedule();
 })();</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script><script>(()=>{'use strict';
 const $=s=>document.querySelector(s),main=$('main');
 /* 1) répartition des blocs dans les onglets */
@@ -790,7 +882,7 @@ T(main.querySelector(':scope>.grid'),'res');T(byH('Évolution du patrimoine'),'r
 T(byH('Allocation du patrimoine'),'pat');T(byH('Bitstack'),'pat');
 T($('#wallets'),'pos');T(byH('Gains / pertes'),'pos');
 T(byH('Fees générés par jour'),'fee');
-T($('#wAdd'),'pos');T($('#frSec'),'ami');T($('#friends'),'ami');T(byH('Notifications'),'reg');T(byH('Connexion'),'reg');T(secs.find(x=>x.querySelector('details')),'reg');
+T($('#wAdd'),'pos');T($('#stkSec'),'act');T($('#stocks'),'act');T($('#frSec'),'ami');T($('#friends'),'ami');T(byH('Notifications'),'reg');T(byH('Connexion'),'reg');T(secs.find(x=>x.querySelector('details')),'reg');
 /* 2) graphes défilants */
 main.querySelectorAll('svg.hist').forEach(g=>{const w=document.createElement('div');w.className='chartwrap';g.before(w);w.append(g)});
 const toEnd=()=>main.querySelectorAll('.chartwrap').forEach(w=>{w.scrollLeft=w.scrollWidth});
