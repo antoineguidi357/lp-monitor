@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V9.3.1 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V9.3.2 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 body{background:#0b1424;color:#edf4ff;font:15px system-ui;margin:0;padding:22px}main{max-width:1280px;margin:auto}h1{margin:0}h2{margin:0 0 8px}h3{margin:16px 0 6px;font-size:15px;color:#c9d8ee}.sub,.muted{color:#9fb3d0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:16px 0}.card,section{background:#18253b;border:1px solid #354762;border-radius:13px;padding:17px}
@@ -60,8 +60,8 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 #toasts{left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:none}
 }
 </style></head><body><main>
-<div id="mbar"><div class="t"><b>🏛️ LP Monitor <span style="font-size:11px;color:#40d5b0">V9.3.1</span></b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
-<h1>🏛️ LP Monitor V9.3.1 · Patrimoine</h1>
+<div id="mbar"><div class="t"><b>🏛️ LP Monitor <span style="font-size:11px;color:#40d5b0">V9.3.2</span></b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
+<h1>🏛️ LP Monitor V9.3.2 · Patrimoine</h1>
 <p class="sub">Bilan crypto par portefeuille · BNB Chain + Base + Robinhood Chain + Bitcoin (Bitstack) · tokens + positions LP V3 · lecture seule</p>
 
 <div class="grid">
@@ -539,7 +539,12 @@ function renderFees(){const H=3600000,now=Date.now(),S=posStats(),keys=Object.ke
     if(BOT-hh-4-len>=TOP)T(x+BW/2,BOT-hh-4,lab,{'text-anchor':'start','font-size':10,fill:'#edf4ff',transform:'rotate(-90 '+cx+' '+(BOT-hh-4)+')'});
     else if(hh>len+6)T(x+BW/2,BOT-hh+4,lab,{'text-anchor':'end','font-size':10,fill:'#09261d','font-weight':700,transform:'rotate(-90 '+cx+' '+(BOT-hh+4)+')'})}});
   const sum=dayTotal(p),sumH=sum.total/ymax*(BOT-TOP),sumX=x0+used.length*BW;
-  if(sum.total>0){const r=SVG('rect',{x:sumX+0.25,y:BOT-sumH,width:Math.max(.8,BW-.5),height:sumH,rx:BW>4?2:0,fill:'#e6efff','fill-opacity':.42,stroke:'#c9d8ee','stroke-opacity':.65});const tip=SVG('title');tip.textContent=p.lab+' · total estimé '+money(sum.total)+(sum.missing?' · cours manquant pour certains tokens':'')+' · valorisé aux cours actuels';r.append(tip);svg.append(r)}
+  if(sum.total>0){const r=SVG('rect',{x:sumX+0.25,y:BOT-sumH,width:Math.max(.8,BW-.5),height:sumH,rx:BW>4?2:0,fill:'#e6efff','fill-opacity':.42,stroke:'#c9d8ee','stroke-opacity':.65});const tip=SVG('title');tip.textContent=p.lab+' · total estimé '+money(sum.total)+(sum.missing?' · cours manquant pour certains tokens':'')+' · valorisé aux cours actuels';r.append(tip);svg.append(r);
+   if(LABR>8){const lab=fmt(sum.total,2)+' $',len=lab.length*5.8+4,cx=sumX+BW/2+3;
+    if(BOT-sumH-4-len>=TOP)T(sumX+BW/2,BOT-sumH-4,lab,{'text-anchor':'start','font-size':10,fill:'#edf4ff',transform:'rotate(-90 '+cx+' '+(BOT-sumH-4)+')'});
+    else if(sumH>len+6)T(sumX+BW/2,BOT-sumH+4,lab,{'text-anchor':'end','font-size':10,fill:'#edf4ff','font-weight':700,transform:'rotate(-90 '+cx+' '+(BOT-sumH+4)+')'});
+    else T(sumX+BW/2,Math.max(TOP+8,BOT-sumH-5),lab,{'text-anchor':'start','font-size':10,fill:'#edf4ff',transform:'rotate(-90 '+cx+' '+Math.max(TOP+8,BOT-sumH-5)+')'});
+   }}
   const tot=SVG('title');tot.textContent=p.lab+' · total ≈ '+money(dayUsd);const hit=SVG('rect',{x:L+i*GW,y:BOT,width:GW,height:24,fill:'transparent'});hit.append(tot);svg.append(hit)});
  }
 /* ---------- Gains / pertes par position ---------- */
