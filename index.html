@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V9.1 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LP Monitor V9.2 · Patrimoine</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d1b2f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 body{background:#0b1424;color:#edf4ff;font:15px system-ui;margin:0;padding:22px}main{max-width:1280px;margin:auto}h1{margin:0}h2{margin:0 0 8px}h3{margin:16px 0 6px;font-size:15px;color:#c9d8ee}.sub,.muted{color:#9fb3d0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:16px 0}.card,section{background:#18253b;border:1px solid #354762;border-radius:13px;padding:17px}
@@ -60,8 +60,8 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 #toasts{left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:none}
 }
 </style></head><body><main>
-<div id="mbar"><div class="t"><b>🏛️ LP Monitor</b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
-<h1>🏛️ LP Monitor V9.1 · Patrimoine</h1>
+<div id="mbar"><div class="t"><b>🏛️ LP Monitor <span style="font-size:11px;color:#40d5b0">V9.2</span></b><small id="mStat">Démarrage…</small></div><button type="button" id="mRef" aria-label="Actualiser">↻</button></div>
+<h1>🏛️ LP Monitor V9.2 · Patrimoine</h1>
 <p class="sub">Bilan crypto par portefeuille · BNB Chain + Base + Robinhood Chain + Bitcoin (Bitstack) · tokens + positions LP V3 · lecture seule</p>
 
 <div class="grid">
@@ -111,7 +111,7 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 <section><h2>📅 Fees générés par jour</h2>
 <div class="rng" id="feeRng" role="group" aria-label="Période des fees"><button type="button" class="mini on" data-d="7">7 j</button><button type="button" class="mini" data-d="14">14 j</button><button type="button" class="mini" data-d="30">30 j</button><button type="button" class="mini" data-d="90">90 j</button><button type="button" class="mini" data-d="365">1 an</button><button type="button" class="mini" data-d="-1">Par mois</button></div>
 <svg id="feeChart" class="hist big" viewBox="0 0 850 270" role="img" aria-label="Fees générés par jour, par token"></svg>
-<div id="feeLegend" style="margin:8px 0"></div>
+<div id="feeLegend" style="margin:8px 0"></div><p class="muted" id="feeGoalLegend" style="font-size:12px"></p>
 <h3 id="feeDayT">Détail par jour</h3>
 <div class="scroll"><table><thead id="feeDayHead"></thead><tbody id="feeDays"></tbody></table></div>
 <h3>🗄️ Historique mensuel (conservé sans limite de durée)</h3><p><button type="button" id="feeMergeAll" class="mini">Fusionner tous les mois terminés</button><button type="button" id="feeExp" class="mini">Sauvegarder l'historique (JSON)</button><button type="button" id="feeImpB" class="mini">Restaurer une sauvegarde</button><input type="file" id="feeImp" accept=".json,application/json" hidden> <span id="feeSize" class="muted" style="font-size:12px"></span></p><div class="scroll"><table><thead id="feeMonHead"></thead><tbody id="feeMons"></tbody></table></div><p class="muted" style="font-size:12px">L'historique des fees est désormais <b>éternel</b> : il ne dépend plus de l'historique du patrimoine (limité à 2 ans) et n'est jamais purgé automatiquement. Un mois <b>terminé</b> peut être <b>fusionné</b> : ses jours sont remplacés par un total mensuel unique (même montant par token, moins de place). Un mois fusionné n'a plus de détail jour par jour ; il reste visible dans la vue « Par mois ». Les données sont stockées dans le navigateur du téléphone : pense à faire une sauvegarde JSON de temps en temps (effacer les données du navigateur les supprimerait).</p>
@@ -130,10 +130,10 @@ table.cards td input{width:100%;box-sizing:border-box;font-size:16px}.bar{width:
 <label><input type="checkbox" id="nRange" checked> Entrée / sortie de range, ouverture / fermeture d'une position</label><br>
 <label><input type="checkbox" id="nFee" checked> Alerte à chaque <input id="nSeuil" type="number" min="0.1" step="0.1" value="1" style="width:70px"> $ de fees générés (équivalent tokens, au cours du moment)</label>
 <p class="muted" style="font-size:13px">Compteur depuis l'activation : <b id="nTot">0 $</b> · prochain palier dans <b id="nNext">—</b> <button id="nRaz" type="button" class="mini">Remettre à zéro</button></p>
-<h3>₿ Alerte cours du Bitcoin</h3><label><input type="checkbox" id="bOn"> Alerter quand le BTC bouge de <input id="bStep" type="number" min="1" step="1" value="1000" style="width:90px"> $</label><br><label><input type="checkbox" id="bUp" checked> à la hausse</label> <label><input type="checkbox" id="bDn" checked> à la baisse</label><p class="muted" style="font-size:13px">Cours BTC : <b id="bNow">—</b> · référence : <b id="bRef">—</b> · prochaines alertes : <b id="bNext">—</b> <button id="bRaz" type="button" class="mini">Référence = cours actuel</button></p><p class="muted" style="font-size:12px">Exemple avec 1 000 $ : référence 100 000 $ → alerte à 101 000 $ (hausse) ou 99 000 $ (baisse), puis la référence se recale sur ce palier. Cours vérifié toutes les 30 s quand l'appli est ouverte, et à chaque relevé sinon.</p><h3>Dernières alertes</h3><ul id="nLog"></ul>
+<h3>₿ Alerte cours du Bitcoin</h3><label><input type="checkbox" id="bOn"> Alerter quand le BTC bouge de <input id="bStep" type="number" min="1" step="1" value="1000" style="width:90px"> $</label><br><label><input type="checkbox" id="bUp" checked> à la hausse</label> <label><input type="checkbox" id="bDn" checked> à la baisse</label><p class="muted" style="font-size:13px">Cours BTC : <b id="bNow">—</b> · référence : <b id="bRef">—</b> · prochaines alertes : <b id="bNext">—</b> <button id="bRaz" type="button" class="mini">Référence = cours actuel</button></p><p class="muted" style="font-size:12px">Exemple avec 1 000 $ : référence 100 000 $ → alerte à 101 000 $ (hausse) ou 99 000 $ (baisse), puis la référence se recale sur ce palier. Cours vérifié toutes les 30 s quand l'appli est ouverte, et à chaque relevé sinon.</p><h3>Dernières alertes</h3><p><button type="button" class="mini" id="nLogFilter">Masquer les autres alertes</button></p><ul id="nLog"></ul>
 <p class="muted" style="font-size:12px">Les fees sont mesurés comme la hausse des fees à collecter entre deux relevés, valorisée au cours du moment (une collecte est ignorée). Les alertes sont calculées à chaque relevé : l'application doit être ouverte ou en arrière-plan récent ; si elle a été fermée, l'alerte arrive au relevé suivant avec le cumul de la période. Sur Android, la notification passe par l'application installée (service worker) ; sinon une bannière s'affiche dans la page.</p>
 </section>
-<section><h2>Connexion</h2>
+<section><h2>Connexion</h2><label>Objectif de fees par jour (USD) <input id="feeGoal" type="number" min="0" max="1000000" step="0.5" value="5" style="width:100px"></label>
 <label>RPC BSC <input id="rpcBsc" size="38" value="https://bsc-dataseed.binance.org/"></label>
 <label>RPC Base <input id="rpcBase" size="38" value="https://mainnet.base.org"></label>
 <label>RPC Robinhood Chain <input id="rpcRh" size="38" value="https://rpc.mainnet.chain.robinhood.com"></label>
@@ -452,6 +452,13 @@ function posStats(){const H=3600000,now=Date.now(),a=rows.filter(r=>r.ps).sort((
   out[k]={seg,r1:win(H),r24:win(24*H),inPct:obs>=10*60000?inT/obs*100:null,since}}
  return out}
 let feeDays=7;
+  const GOALKEY='lp-monitor-fee-goal',FILTERKEY='lp-monitor-log-fees-only';
+  let feeGoal=5,logFeesOnly=false;
+  try{const v=Number(localStorage.getItem(GOALKEY));if(Number.isFinite(v)&&v>=0&&v<=1000000&&localStorage.getItem(GOALKEY)!==null)feeGoal=v}catch{}
+  try{logFeesOnly=localStorage.getItem(FILTERKEY)==='true'}catch{}
+  Q('feeGoal').value=String(feeGoal);
+  Q('feeGoal').addEventListener('change',()=>{const v=Number(Q('feeGoal').value);if(!Number.isFinite(v)||v<0||v>1000000||Q('feeGoal').value.trim()===''){Q('feeGoal').value=String(feeGoal);return}feeGoal=v;localStorage.setItem(GOALKEY,String(v));renderFees()});
+  Q('nLogFilter').addEventListener('click',()=>{logFeesOnly=!logFeesOnly;localStorage.setItem(FILTERKEY,String(logFeesOnly));nStatus()});
 function assetColors(){const full=Object.entries(lastB?.assets||{}).sort((a,b)=>b[1]-a[1]),m={};
  full.forEach(([k],i)=>{m[k]=k==='Stablecoins'?'#8ab8ff':(i<6||full.length<=7)?COLORS[i%COLORS.length]:null});return m}
 const EXTRA=['#f9a03f','#6fd3ff','#b8e986','#ff6fae','#d4b5ff','#ffe08a','#7ee0c3'];
@@ -513,12 +520,13 @@ function renderFees(){const H=3600000,now=Date.now(),S=posStats(),keys=Object.ke
  const hr=el('tr');hr.append(el('th',null,isM?'Mois':'Jour'));for(const t of used){const th=el('th','n'),d=el('span','dot');d.style.background=col[t];th.append(d,document.createTextNode(uName(t)));hr.append(th)}hd.append(hr);
  for(const p of P.slice().reverse()){const m=p.m;if(!m||!m.size)continue;const tr=el('tr');tr.append(el('td',p.cur?'ok':null,p.lab));for(const t of used){const v=m.get(t)||0;tr.append(el('td','n',v>0?feeFmt(t,v).replace(/ \S+$/,''):'0'))}bd.append(tr)}
  if(!bd.children.length)bd.append(el('tr',null,P.some(p=>p.fus)?'Période fusionnée : voir la vue « Par mois » ou l\'historique mensuel.':'Aucun relevé sur la période.'));
- const svg=Q('feeChart');svg.replaceChildren();const T=(x,y,t,a={})=>{const e=SVG('text',{x,y,fill:'#a8bddb','font-size':11,...a});e.textContent=t;svg.append(e);return e};
+ const svg=Q('feeChart');svg.replaceChildren();Q('feeGoalLegend').textContent='🔴 Objectif : '+money(feeGoal)+(isM?' par mois affiché (référence journalière)':' par jour')+' · trait rouge horizontal (total des fees en USD)';const T=(x,y,t,a={})=>{const e=SVG('text',{x,y,fill:'#a8bddb','font-size':11,...a});e.textContent=t;svg.append(e);return e};
  if(!used.length){T(20,130,P.some(p=>p.fus)?'Mois fusionné : passe en vue « Par mois » pour voir le total':'En attente de relevés : les fees apparaissent après 2 relevés (≈ 10 min)',{'font-size':15});return}
  const L=62,R=835,TOP=14,BOT=222,GW=(R-L)/P.length,pad=Math.min(14,GW*0.18),BW=Math.max(1,(GW-2*pad)/used.length),LABR=P.length<=12&&BW>=11?64:8,every=Math.max(1,Math.ceil(P.length*24/(R-L)));
  let vmax=0;for(const p of P){if(p.m)for(const t of used){const u=usd(t,p.m.get(t)||0);if(u>vmax)vmax=u}}
- if(!(vmax>0))vmax=1;const raw=vmax*(BOT-TOP)/Math.max(40,BOT-TOP-LABR),step=niceStep(raw/4),ymax=Math.ceil(raw/step)*step,Y=v=>BOT-v/ymax*(BOT-TOP),dec=step<0.01?3:step<0.1?2:step<1?2:step<10?1:0;
+ vmax=Math.max(vmax,feeGoal);if(!(vmax>0))vmax=1;const raw=vmax*(BOT-TOP)/Math.max(40,BOT-TOP-LABR),step=niceStep(raw/4),ymax=Math.ceil(raw/step)*step,Y=v=>BOT-v/ymax*(BOT-TOP),dec=step<0.01?3:step<0.1?2:step<1?2:step<10?1:0;
  for(let v=0;v<=ymax+step/2;v+=step){const y=Y(v);svg.append(SVG('line',{x1:L,y1:y,x2:R,y2:y,stroke:v===0?'#334761':'#22324c'}));T(L-6,y+4,fmt(v,dec)+' $',{'text-anchor':'end'})}
+   if(feeGoal>0){const gy=Y(feeGoal);svg.append(SVG('line',{x1:L,y1:gy,x2:R,y2:gy,stroke:'#ff5252','stroke-width':2.5,'stroke-dasharray':'8 5'}));T(R-5,Math.max(TOP+11,gy-6),'Objectif '+fmt(feeGoal,2)+' $',{'text-anchor':'end',fill:'#ff7777','font-weight':700,'font-size':12})}
  P.forEach((p,i)=>{const x0=L+i*GW+pad,m=p.m;if(i&&GW>=6)svg.append(SVG('line',{x1:L+i*GW,y1:TOP,x2:L+i*GW,y2:BOT,stroke:'#1c2b44','stroke-dasharray':'3 4'}));
   if(i%every===0||p.cur)T(L+i*GW+GW/2,BOT+16,p.ax,{'text-anchor':'middle',fill:p.cur?'#67e9ad':'#c9d8ee'});
   if(!m||!m.size){if(GW>=14)T(L+i*GW+GW/2,BOT-8,p.fus?'∑':'—',{'text-anchor':'middle',fill:p.fus?'#c792ea':'#5d7394'});return}
@@ -612,8 +620,10 @@ try{const v=JSON.parse(localStorage.getItem(NKEY)||'null');if(v&&typeof v==='obj
 const saveN=()=>{try{localStorage.setItem(NKEY,JSON.stringify(nS))}catch{}};
 function nStatus(){const P=typeof Notification!=='undefined'?Notification.permission:'unsupported';Q('nStat').textContent=P==='granted'?'✅ notifications autorisées':P==='denied'?'⛔ bloquées dans les réglages du navigateur':P==='unsupported'?'non supportées ici : bannière dans la page uniquement':'pas encore autorisées';
  Q('nTot').textContent=money(nS.total);const sv=Number(nS.seuil)||1;Q('nNext').textContent=money(Math.max(0,sv-nS.acc));
- Q('nLog').replaceChildren(...nS.log.slice(0,10).map(x=>{const li=el('li');li.append(el('span',null,new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '),document.createTextNode(x.title+' — '+x.body));return li}));
- if(!nS.log.length)Q('nLog').replaceChildren(el('li',null,'Aucune alerte pour l\'instant.'))}
+ Q('nLogFilter').textContent=logFeesOnly?'Afficher toutes les alertes':'Masquer les autres alertes';
+   const visibleLog=nS.log.filter(x=>!logFeesOnly||String(x.title).includes('de fees générés'));
+   Q('nLog').replaceChildren(...visibleLog.slice(0,10).map(x=>{const li=el('li');li.append(el('span',null,new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '),document.createTextNode(x.title+' — '+x.body));return li}));
+ if(!visibleLog.length)Q('nLog').replaceChildren(el('li',null,logFeesOnly?'Aucune alerte de fees pour l\'instant.':'Aucune alerte pour l\'instant.'))}
 async function notify(title,body,tag){nS.log.unshift({t:Date.now(),title,body});nS.log=nS.log.slice(0,30);saveN();
  const box=Q('toasts'),d=el('div','toast');d.append(el('b',null,title),document.createTextNode(body));box.append(d);setTimeout(()=>d.remove(),9000);
  try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'){const reg=navigator.serviceWorker?await navigator.serviceWorker.getRegistration():null;
